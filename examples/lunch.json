@@ -1,0 +1,192 @@
+{
+  "slots": [
+    "11:00",
+    "11:30",
+    "12:00",
+    "12:30",
+    "13:00",
+    "13:30"
+  ],
+  "roles": [
+    "kitchen",
+    "counter",
+    "handoff"
+  ],
+  "workers": [
+    {
+      "id": "W01",
+      "skills": [
+        "kitchen",
+        "handoff"
+      ],
+      "available": [
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      "max_slots": 5,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W02",
+      "skills": [
+        "counter",
+        "handoff"
+      ],
+      "available": [
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      "max_slots": 5,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W03",
+      "skills": [
+        "kitchen",
+        "counter"
+      ],
+      "available": [
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      "max_slots": 5,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W04",
+      "skills": [
+        "handoff"
+      ],
+      "available": [
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      "max_slots": 4,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W05",
+      "skills": [
+        "kitchen",
+        "counter"
+      ],
+      "available": [
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00"
+      ],
+      "max_slots": 4,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W06",
+      "skills": [
+        "kitchen",
+        "handoff"
+      ],
+      "available": [
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      "max_slots": 4,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W07",
+      "skills": [
+        "counter",
+        "handoff"
+      ],
+      "available": [
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30"
+      ],
+      "max_slots": 4,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W08",
+      "skills": [
+        "kitchen",
+        "handoff"
+      ],
+      "available": [
+        "11:00",
+        "11:30",
+        "12:00",
+        "12:30",
+        "13:00",
+        "13:30"
+      ],
+      "max_slots": 4,
+      "max_consecutive": 3
+    },
+    {
+      "id": "W09",
+      "skills": [
+        "counter",
+        "handoff"
+      ],
+      "available": [
+        "12:00",
+        "12:30",
+        "13:00"
+      ],
+      "max_slots": 3,
+      "max_consecutive": 3
+    }
+  ],
+  "demand": {
+    "11:00": {
+      "kitchen": 1,
+      "counter": 1,
+      "handoff": 1
+    },
+    "11:30": {
+      "kitchen": 1,
+      "counter": 1,
+      "handoff": 1
+    },
+    "12:00": {
+      "kitchen": 2,
+      "counter": 2,
+      "handoff": 2
+    },
+    "12:30": {
+      "kitchen": 2,
+      "counter": 2,
+      "handoff": 2
+    },
+    "13:00": {
+      "kitchen": 1,
+      "counter": 1,
+      "handoff": 1
+    },
+    "13:30": {
+      "kitchen": 1,
+      "counter": 1,
+      "handoff": 1
+    }
+  }
+}

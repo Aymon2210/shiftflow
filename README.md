@@ -1,54 +1,62 @@
-**Version 4: [V4_GUIDE.md](V4_GUIDE.md).**
+# ShiftFlow
 
-**Version 3: [V3_GUIDE.md](V3_GUIDE.md).**
+A local workforce scheduling and station-allocation tool for quick-service restaurants. During a rush, a manager needs to account for crew skills, absences, breaks and expected demand without manually rebuilding every assignment.
 
-**Version 2 is available: [V2_GUIDE.md](V2_GUIDE.md). The original CLI documentation below is retained.**
+ShiftFlow combines a shift-request workflow with an integer optimization model for hour-by-hour floor positioning. It uses fictional data and is independent of any employer.
 
-# ShiftFlow — coverage-first workforce allocation
+## Quick start
 
-A Python operations-research tool inspired by peak-time station coordination in a quick-service restaurant. It produces a feasible proposed staffing allocation rather than a dashboard. This is an AI-assisted learning scaffold; all demo workers, skills, demand and availability are fictional. No employer data or approval is implied.
-
-## Run
-
-Python 3.11+ recommended. From this directory, create a virtual environment, activate it and install the dependencies:
+Python 3.11 or later:
 
 ```sh
+python -m venv .venv
+# Activate the virtual environment, then:
 python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-python shiftflow.py examples/lunch.json --output baseline.json --csv baseline.csv
-python shiftflow.py examples/lunch.json --previous baseline.json --absent W01 --output absence.json
-python shiftflow.py examples/lunch.json --previous baseline.json --absent W01 --absent W03 --absent W05 --absent W06 --absent W08
+python server.py
 ```
 
-Exit 0 means an optimal proposal was proved, including proposals with shortages. Inspect `unfilled_worker_slots` before considering adoption. Exit 2 means input, I/O or optimization failure. CSV and JSON outputs must not overwrite inputs. No connection to an employer, timecard or scheduling system.
+Open http://127.0.0.1:8765. To reproduce the sample, choose January 8, 2027 at 12:00, confirm attendance and generate an allocation. A manager can change availability, pin an eligible worker, compare proposals and publish an approved assignment to the local area display.
 
-## Model
+## How it works
 
-Input slots are ordered, equal-duration blocks (30 minutes in the sample), not full shifts. Availability includes any breaks manually blocked by the operator. Each worker is described by an identifier, eligible stations, available blocks, maximum total blocks and maximum consecutive blocks. Every time/role combination has an explicit headcount demand.
+- **Shift requests:** submission, approval, revised timings, acceptance or decline, planned-versus-actual hours and configurable work-time checks.
+- **Positioning:** half-hour or hourly allocations based on crew qualifications, attendance, breaks and station demand. Uncovered positions are explicitly identified rather than assigned to unqualified staff.
+- **Demand:** prior-week volumes with historical median fallback; manual adjustment and station-level overrides.
+- **Operations:** local persistence, checksum-verified backup and restore, readiness and liveness endpoints, aggregate metrics and structured request logs.
 
-The solver uses binary assignment variables x(worker,slot,role) and nonnegative integer shortage variables u(slot,role). Constraints prohibit double-booking a worker, assignment outside availability or skills, overstaffing a role, exceeding configured hours and exceeding maximum consecutive blocks. Coverage plus shortage equals requested demand. Missing staffing is reported rather than bypassing a constraint.
+The original CLI uses SciPy/HiGHS mixed-integer optimization. It first minimizes uncovered worker-slots, then minimizes changes from an existing assignment while holding coverage constant. Availability, skills, double-booking and work-block limits are hard constraints. The application extends the allocation workflow with station priorities and manager review.
 
-Two exact mixed-integer optimization passes (SciPy/HiGHS) first minimize total uncovered worker-slots, then preserve the achieved coverage while minimizing changes relative to an earlier assignment. Newly assigned slots, removed slots and role changes count as one change each. There is no fairness or workload balancing objective in this version; all shortage units have equal weight, and equally good solutions may differ. If optimality is not proved within the solver limit, the CLI reports an error rather than claiming success. An independent constraint check runs on successful results. Tests compare tiny solver problems against exhaustive enumeration.
+| Module | Purpose |
+|---|---|
+| `shiftflow.py` | Original allocation solver and CLI |
+| `workplace.py` | Shift workflow, demand, floor allocation |
+| `compliance.py` | Configurable scheduling checks |
+| `server.py`, `web/` | Local HTTP API and operator interface |
+| `operations.py`, `backtest.py` | Backup, recovery and forecast evaluation |
 
-## Observed local demo
+## Reproducible results
 
-| Scenario | Demand slots | Covered | Unfilled |
-|---|---:|---:|---:|
-| Baseline | 24 | 24 | 0 |
-| W01 absent | 24 | 24 | 0 |
-| Five workers absent | 24 | 15 | 9 |
+```sh
+python -m unittest discover -s tests -v
+python backtest.py examples/operations.json
+python shiftflow.py examples/lunch.json --output baseline.json
+python shiftflow.py examples/lunch.json --previous baseline.json --absent W01
+```
 
-See `evidence/` for actual solver output from the sample input. On the recorded single-absence run, 8 worker-slot assignments changed (4 involving non-absent workers). Specific equally optimal staffing assignments can differ on another solver version. A slot is a half-hour person-assignment, not a person or full shift. This does not establish cost savings or real-world productivity.
+| Fictional scenario | Required slots | Covered |
+|---|---:|---:|
+| Baseline | 24 | 24 |
+| One absent worker | 24 | 24 |
+| Five absent workers | 24 | 15 |
 
-## Responsible use and next work
+The recorded single-absence solution changes eight worker-slot assignments. One slot means one half-hour person-assignment, not one employee. The test suite has 39 passing local tests; recorded HTTP checks and solver outputs are in [evidence/](evidence/).
 
-- This is a station allocation aid, not an employment decision system, labor-law compliance service or full employee scheduler.
-- No automatic publishing, real identity, protected attributes, employee performance rating or payroll.
-- Human review is essential. Limits and availability are inputs, not legally validated rules.
-- No LLM is integrated. Integer optimization is the working core. A later AI parser could convert free-text constraints to structured fields, requiring human review and validation before solving. That feature should be measured against a labeled set, not presented as implemented.
-- No Azure or external hosting has been tested.
-- Suggested personal experiment: define a different fictional rush-hour demand, run a baseline, remove one eligible worker, explain the tradeoff and record the results. Implement a weighted role priority as a new feature; test where insufficient staff makes coverage tradeoffs necessary.
+On 42 matched fictional half-hour records, guest-count mean absolute error was 6.36 for prior-week forecasting, 8.48 for historical median and 7.64 for an adaptive experiment. These results support the sample's baseline choice, not a claim of real-world performance.
 
-## Interview discussion
+## Deployment and limitations
 
-Explain why a greedy assignment can be suboptimal when a cross-trained worker is needed elsewhere; why hard constraints must never be violated; why shortage is explicit; and how minimizing changes after coverage protects continuity. Describe the exact contribution you personally made and the AI assistance used.
+Docker Compose configuration is included for local use: `docker compose up --build`. It binds to loopback and uses a non-root container with dropped capabilities. Docker startup was not verified locally. The service has no authentication and must not be exposed to the internet or LAN. No paid API, live POS, cloud account or actual worker records are needed.
+
+This is not a payroll or legal compliance system. Work-time policies require independent validation before real use. Forecasting, browser audio and station displays are prototypes; physical devices and production integrations have not been tested. See the [operations guide](V4_GUIDE.md), [scheduling guide](V3_GUIDE.md) and [earlier workflow reference](V2_GUIDE.md).
+
+Development assistance: AI was used to support implementation and documentation. The project concept is grounded in restaurant shift-management experience.

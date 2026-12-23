@@ -1,5 +1,11 @@
 # ShiftFlow
 
+**[Launch the interactive browser demo](https://aymon2210.github.io/shiftflow/)** — no installation, registration or API key required.
+
+Try a normal lunch, trainer absence, rush or quiet period. Confirm attendance, compare three allocation proposals, pin a qualified worker, acknowledge shortages and publish the selected plan to the area display. Explore shift requests, crew qualifications and service diagnostics in the other tabs.
+
+The browser workbench uses a bounded, exact dynamic-programming implementation of the same allocation objectives and constraints as the Python MILP model. In local validation, 72 mode/scenario comparisons matched Python coverage and weighted shortages; the existing 39 Python tests also passed. The browser session is temporary and uses only fictional data. The standalone Python server remains the full local implementation.
+
 A local workforce scheduling and station-allocation tool for quick-service restaurants. During a rush, a manager needs to account for crew skills, absences, breaks and expected demand without manually rebuilding every assignment.
 
 ShiftFlow combines a shift-request workflow with an integer optimization model for hour-by-hour floor positioning. It uses fictional data and is independent of any employer.

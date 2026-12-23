@@ -1,0 +1,130 @@
+{
+  "status": "optimal",
+  "demanded_worker_slots": 24,
+  "covered_worker_slots": 15,
+  "unfilled_worker_slots": 9,
+  "coverage_percent": 62.5,
+  "changed_worker_slots": 23,
+  "changed_non_absent_worker_slots": 9,
+  "absent_workers": [
+    "W01",
+    "W03",
+    "W05",
+    "W06",
+    "W08"
+  ],
+  "assignments": [
+    {
+      "worker": "W02",
+      "slot": "11:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W02",
+      "slot": "11:30",
+      "role": "counter"
+    },
+    {
+      "worker": "W02",
+      "slot": "12:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W02",
+      "slot": "13:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W02",
+      "slot": "13:30",
+      "role": "counter"
+    },
+    {
+      "worker": "W04",
+      "slot": "11:00",
+      "role": "handoff"
+    },
+    {
+      "worker": "W04",
+      "slot": "12:00",
+      "role": "handoff"
+    },
+    {
+      "worker": "W04",
+      "slot": "12:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W04",
+      "slot": "13:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W07",
+      "slot": "11:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W07",
+      "slot": "12:00",
+      "role": "handoff"
+    },
+    {
+      "worker": "W07",
+      "slot": "12:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W09",
+      "slot": "12:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W09",
+      "slot": "12:30",
+      "role": "counter"
+    },
+    {
+      "worker": "W09",
+      "slot": "13:00",
+      "role": "handoff"
+    }
+  ],
+  "gaps": [
+    {
+      "slot": "11:00",
+      "role": "kitchen",
+      "missing": 1
+    },
+    {
+      "slot": "11:30",
+      "role": "kitchen",
+      "missing": 1
+    },
+    {
+      "slot": "12:00",
+      "role": "kitchen",
+      "missing": 2
+    },
+    {
+      "slot": "12:30",
+      "role": "kitchen",
+      "missing": 2
+    },
+    {
+      "slot": "12:30",
+      "role": "counter",
+      "missing": 1
+    },
+    {
+      "slot": "13:00",
+      "role": "kitchen",
+      "missing": 1
+    },
+    {
+      "slot": "13:30",
+      "role": "kitchen",
+      "missing": 1
+    }
+  ]
+}

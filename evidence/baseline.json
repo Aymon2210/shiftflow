@@ -1,0 +1,133 @@
+{
+  "status": "optimal",
+  "demanded_worker_slots": 24,
+  "covered_worker_slots": 24,
+  "unfilled_worker_slots": 0,
+  "coverage_percent": 100.0,
+  "changed_worker_slots": null,
+  "changed_non_absent_worker_slots": null,
+  "absent_workers": [],
+  "assignments": [
+    {
+      "worker": "W01",
+      "slot": "11:00",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W01",
+      "slot": "12:00",
+      "role": "handoff"
+    },
+    {
+      "worker": "W01",
+      "slot": "12:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W01",
+      "slot": "13:00",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W02",
+      "slot": "11:30",
+      "role": "counter"
+    },
+    {
+      "worker": "W02",
+      "slot": "12:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W02",
+      "slot": "12:30",
+      "role": "counter"
+    },
+    {
+      "worker": "W03",
+      "slot": "12:30",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W03",
+      "slot": "13:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W03",
+      "slot": "13:30",
+      "role": "counter"
+    },
+    {
+      "worker": "W04",
+      "slot": "11:00",
+      "role": "handoff"
+    },
+    {
+      "worker": "W04",
+      "slot": "12:00",
+      "role": "handoff"
+    },
+    {
+      "worker": "W05",
+      "slot": "11:30",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W06",
+      "slot": "12:00",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W06",
+      "slot": "12:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W06",
+      "slot": "13:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W07",
+      "slot": "11:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W07",
+      "slot": "11:30",
+      "role": "handoff"
+    },
+    {
+      "worker": "W08",
+      "slot": "12:00",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W08",
+      "slot": "12:30",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W08",
+      "slot": "13:30",
+      "role": "kitchen"
+    },
+    {
+      "worker": "W09",
+      "slot": "12:00",
+      "role": "counter"
+    },
+    {
+      "worker": "W09",
+      "slot": "12:30",
+      "role": "counter"
+    },
+    {
+      "worker": "W09",
+      "slot": "13:00",
+      "role": "handoff"
+    }
+  ],
+  "gaps": []
+}

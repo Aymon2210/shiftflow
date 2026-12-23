@@ -1,0 +1,1 @@
+PASS: monitor HTML, hourly generation, publish, station-filtered assignments, manager check. Both browser scripts passed node --check. Visual and audio testing not performed.

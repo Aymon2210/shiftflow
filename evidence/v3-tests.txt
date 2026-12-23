@@ -1,0 +1,41 @@
+test_tiny_cases (test_optimality.TestOptimality.test_tiny_cases) ... ok
+test_absence (test_shiftflow.TestShiftFlow.test_absence) ... ok
+test_baseline (test_shiftflow.TestShiftFlow.test_baseline) ... ok
+test_infeasible_coverage (test_shiftflow.TestShiftFlow.test_infeasible_coverage) ... ok
+test_negative_demand (test_shiftflow.TestShiftFlow.test_negative_demand) ... ok
+test_no_changes (test_shiftflow.TestShiftFlow.test_no_changes) ... ok
+test_no_demand (test_shiftflow.TestShiftFlow.test_no_demand) ... ok
+test_previous_role_switch_counted_once (test_shiftflow.TestShiftFlow.test_previous_role_switch_counted_once) ... ok
+test_skill_and_break (test_shiftflow.TestShiftFlow.test_skill_and_break) ... ok
+test_unknown_absence (test_shiftflow.TestShiftFlow.test_unknown_absence) ... ok
+test_manual_pin (test_v3.Floor.test_manual_pin) ... ok
+test_publish_monitor_check (test_v3.Floor.test_publish_monitor_check) ... ok
+test_actual_noncompliance_preserved (test_v3.Rules.test_actual_noncompliance_preserved) ... ok
+test_exact_six (test_v3.Rules.test_exact_six) ... ok
+test_minor_night (test_v3.Rules.test_minor_night) ... ok
+test_overtime_review (test_v3.Rules.test_overtime_review) ... ok
+test_revision_consent (test_v3.Rules.test_revision_consent) ... ok
+test_revision_decline (test_v3.Rules.test_revision_decline) ... ok
+test_six_one_blocked (test_v3.Rules.test_six_one_blocked) ... ok
+test_sixty_break (test_v3.Rules.test_sixty_break) ... ok
+test_student_rolling_external (test_v3.Rules.test_student_rolling_external) ... ok
+test_unverified (test_v3.Rules.test_unverified) ... ok
+test_vacation_40 (test_v3.Rules.test_vacation_40) ... ok
+test_vacation_daily (test_v3.Rules.test_vacation_daily) ... ok
+test_absence (test_workplace.WorkplaceTests.test_absence) ... ok
+test_baseline (test_workplace.WorkplaceTests.test_baseline) ... ok
+test_break (test_workplace.WorkplaceTests.test_break) ... ok
+test_combining_policy (test_workplace.WorkplaceTests.test_combining_policy) ... ok
+test_forecast (test_workplace.WorkplaceTests.test_forecast) ... ok
+test_metric_warning (test_workplace.WorkplaceTests.test_metric_warning) ... ok
+test_new_crew_no_independent_coverage (test_workplace.WorkplaceTests.test_new_crew_no_independent_coverage) ... ok
+test_pending (test_workplace.WorkplaceTests.test_pending) ... ok
+test_record_completed_period (test_workplace.WorkplaceTests.test_record_completed_period) ... ok
+test_reminder (test_workplace.WorkplaceTests.test_reminder) ... ok
+test_shortage_confirmation (test_workplace.WorkplaceTests.test_shortage_confirmation) ... ok
+test_workflow (test_workplace.WorkplaceTests.test_workflow) ... ok
+
+----------------------------------------------------------------------
+Ran 36 tests in 0.374s
+
+OK

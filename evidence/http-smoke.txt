@@ -1,0 +1,1 @@
+PASS: localhost HTTP smoke tests for planning, persistence, and recovery endpoints. Both inline JavaScript scripts passed node --check. Browser visual inspection could not run: Chromium executable missing in environment. Audio was not physically tested.

@@ -1,0 +1,1 @@
+PASS: healthz, readyz, state, plan, metrics counters; persisted state. Docker unavailable locally; container build not tested.

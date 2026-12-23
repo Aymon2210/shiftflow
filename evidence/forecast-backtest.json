@@ -1,0 +1,46 @@
+{
+  "dataset": "examples/operations.json",
+  "warning": "Demo data only; not real forecasting performance. Matched prior-week baseline, strictly past training rows.",
+  "results": {
+    "sales": {
+      "comparisons": 42,
+      "forecast_mae": 6588.24,
+      "baseline_mae": 5168.07,
+      "adaptive_mae": 6054.86,
+      "forecast_wape_pct": 10.16,
+      "baseline_wape_pct": 7.97
+    },
+    "guests": {
+      "comparisons": 42,
+      "forecast_mae": 8.48,
+      "baseline_mae": 6.36,
+      "adaptive_mae": 7.64,
+      "forecast_wape_pct": 10.74,
+      "baseline_wape_pct": 8.05
+    },
+    "burgers": {
+      "comparisons": 42,
+      "forecast_mae": 11.86,
+      "baseline_mae": 8.88,
+      "adaptive_mae": 10.71,
+      "forecast_wape_pct": 10.73,
+      "baseline_wape_pct": 8.04
+    },
+    "fries": {
+      "comparisons": 42,
+      "forecast_mae": 5.52,
+      "baseline_mae": 4.19,
+      "adaptive_mae": 5.1,
+      "forecast_wape_pct": 10.78,
+      "baseline_wape_pct": 8.17
+    },
+    "drinks": {
+      "comparisons": 42,
+      "forecast_mae": 6.81,
+      "baseline_mae": 5.1,
+      "adaptive_mae": 6.14,
+      "forecast_wape_pct": 10.79,
+      "baseline_wape_pct": 8.08
+    }
+  }
+}

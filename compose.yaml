@@ -1,0 +1,14 @@
+services:
+  shiftflow:
+    build: .
+    ports:
+      - "127.0.0.1:8765:8765"
+    volumes:
+      - shiftflow-data:/app/runtime
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  shiftflow-data:
